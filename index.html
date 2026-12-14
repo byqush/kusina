@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kusina by the Lake · Filipino Home Cooking in Lake Elsinore, CA</title>
+  <meta name="description" content="Order home-cooked Filipino food in Lake Elsinore, CA: chicken adobo, lumpia, pancit, pork BBQ, leche flan and party trays. Delivery within a 15-minute drive, or pickup.">
+  <meta name="theme-color" content="#FFF8EE">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://byqush.github.io/kusina/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kusina by the Lake">
+  <meta property="og:title" content="Kusina by the Lake · Filipino Home Cooking in Lake Elsinore">
+  <meta property="og:description" content="Adobo, lumpia, pancit, BBQ and party trays, cooked fresh to order. Delivery around Lake Elsinore, or pickup.">
+  <meta property="og:url" content="https://byqush.github.io/kusina/">
+  <meta property="og:image" content="https://byqush.github.io/kusina/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="menu.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Skip to the menu</a>
+  <div class="announce" id="announce" hidden></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pot"/></svg>
+        <span class="brand-text">
+          <span class="brand-name" data-cfg="businessName">Kusina by the Lake</span>
+          <span class="brand-sub" data-cfg="tagline">Filipino home cooking</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Your order, 0 items">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="cart-btn__label">Your order</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Lutong bahay · Lake Elsinore, CA</p>
+          <h1>Filipino food that tastes like <em>home.</em></h1>
+          <p class="hero-lead">Adobo, lumpia, pancit and more, cooked fresh to order in our Lake Elsinore kitchen and delivered within a <span data-cfg="minutes">15</span>-minute drive. Feeding a crowd? Order a party tray.</p>
+          <div class="hero-ctas">
+            <a class="btn btn--primary btn--lg" href="#menu">Start your order
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--outline btn--lg" href="#delivery">Do we deliver to you?</a>
+          </div>
+          <ul class="hero-facts">
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Made fresh to order</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Delivery or pickup</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Pay with <span data-cfg="paymentsLower">cash, Venmo or Zelle</span></span></li>
+          </ul>
+          <p class="next-avail" id="nextAvail"></p>
+        </div>
+
+        <div class="hero-art-wrap">
+          <svg class="hero-art" viewBox="0 0 600 560" role="img" aria-label="Illustration of a Filipino feast on banana leaves: chicken adobo, lumpia, barbecue skewers, rice and leche flan">
+            <circle cx="300" cy="288" r="262" fill="#F6C65B" opacity=".3"/>
+            <circle cx="300" cy="288" r="232" fill="none" stroke="#E2A03A" stroke-width="3" stroke-dasharray="1 12" stroke-linecap="round" opacity=".7"/>
+
+            <!-- banana leaves -->
+            <g filter="url(#f-soft)">
+              <g transform="rotate(-17 300 285)">
+                <path d="M42 158 L156 154 L163 174 L170 153 L362 148 L370 170 L378 147 L554 143 Q580 143 580 168 L580 390 Q580 414 556 414 L424 416 L415 396 L407 416 L212 418 L204 398 L196 418 L46 420 Q20 420 20 395 L20 182 Q20 158 42 158 Z" fill="url(#g-leaf)"/>
+                <path d="M42 158 L156 154 L163 174 L170 153 L362 148 L370 170 L378 147 L554 143 Q580 143 580 168 L580 390 Q580 414 556 414 L424 416 L415 396 L407 416 L212 418 L204 398 L196 418 L46 420 Q20 420 20 395 L20 182 Q20 158 42 158 Z" fill="url(#p-veins)"/>
+                <path d="M24 288 L578 280" stroke="#8DBF6E" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+                <path d="M24 287 L578 279" stroke="#CDE8B0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <g transform="rotate(9 310 330)">
+                <path d="M78 222 L290 216 L298 236 L306 215 L522 210 Q546 210 546 234 L546 410 Q546 432 522 432 L340 434 L332 414 L324 434 L84 436 Q60 436 60 412 L60 246 Q60 222 78 222 Z" fill="url(#g-leaf2)"/>
+                <path d="M78 222 L290 216 L298 236 L306 215 L522 210 Q546 210 546 234 L546 410 Q546 432 522 432 L340 434 L332 414 L324 434 L84 436 Q60 436 60 412 L60 246 Q60 222 78 222 Z" fill="url(#p-veins)"/>
+                <path d="M62 328 L544 320" stroke="#A6D487" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+                <path d="M62 327 L544 319" stroke="#E0F2CC" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+              </g>
+            </g>
+
+            <!-- rice mound -->
+            <g filter="url(#f-shadow)">
+              <path d="M226 300c-6-40 28-74 70-74s78 28 74 68c-4 38-36 62-74 62s-64-20-70-56z" fill="url(#g-rice)"/>
+            </g>
+            <g fill="#FFFFFF" stroke="#E6D9C2" stroke-width=".8">
+              <ellipse cx="270" cy="262" rx="5" ry="2.2" transform="rotate(-30 270 262)"/>
+              <ellipse cx="292" cy="250" rx="5" ry="2.2" transform="rotate(20 292 250)"/>
+              <ellipse cx="316" cy="258" rx="5" ry="2.2" transform="rotate(-60 316 258)"/>
+              <ellipse cx="282" cy="280" rx="5" ry="2.2" transform="rotate(50 282 280)"/>
+              <ellipse cx="306" cy="284" rx="5" ry="2.2" transform="rotate(-10 306 284)"/>
+              <ellipse cx="336" cy="276" rx="5" ry="2.2" transform="rotate(35 336 276)"/>
+              <ellipse cx="256" cy="292" rx="5" ry="2.2" transform="rotate(-45 256 292)"/>
+              <ellipse cx="326" cy="302" rx="5" ry="2.2" transform="rotate(70 326 302)"/>
+              <ellipse cx="296" cy="308" rx="5" ry="2.2" transform="rotate(15 296 308)"/>
+              <ellipse cx="350" cy="296" rx="5" ry="2.2" transform="rotate(-25 350 296)"/>
+              <ellipse cx="270" cy="318" rx="5" ry="2.2" transform="rotate(40 270 318)"/>
+              <ellipse cx="312" cy="330" rx="5" ry="2.2" transform="rotate(-70 312 330)"/>
+            </g>
+
+            <!-- dishes -->
+            <use href="#i-flan" x="74" y="62" width="168" height="168" filter="url(#f-shadow)"/>
+            <use href="#i-lumpia" x="318" y="52" width="224" height="224" filter="url(#f-shadow)"/>
+            <use href="#i-bowl" x="62" y="270" width="226" height="226" filter="url(#f-shadow)"/>
+            <use href="#i-skewer" x="318" y="292" width="240" height="240" filter="url(#f-shadow)"/>
+
+            <!-- calamansi + chilies -->
+            <g filter="url(#f-shadow)">
+              <use href="#i-calamansi" x="246" y="170" width="30" height="30"/>
+              <use href="#i-calamansi" x="268" y="186" width="26" height="26"/>
+              <use href="#i-calamansi" x="292" y="462" width="30" height="30"/>
+              <use href="#i-calamansi" x="540" y="250" width="28" height="28"/>
+              <use href="#i-chili" x="196" y="226" width="42" height="42"/>
+              <use href="#i-chili" x="498" y="470" width="40" height="40"/>
+            </g>
+
+            <!-- steam -->
+            <g class="steam" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+              <path d="M150 300c-9-10 9-18 0-30s9-18 0-30"/>
+              <path d="M176 292c-9-10 9-18 0-30s9-18 0-30"/>
+              <path d="M202 300c-9-10 9-18 0-30s9-18 0-30"/>
+            </g>
+          </svg>
+
+          <div class="float-badge fb-1" aria-hidden="true">
+            <span class="fb-ic fb-ic--mango"><svg class="ic" viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+            <span><small>Best seller</small><strong>Lumpiang Shanghai</strong></span>
+          </div>
+          <div class="float-badge fb-2" aria-hidden="true">
+            <span class="fb-ic fb-ic--leaf"><svg class="ic" viewBox="0 0 24 24"><use href="#i-heart"/></svg></span>
+            <span><small>Cooked the day you get it</small><strong>Made fresh to order</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAVORITES ===================== -->
+    <section class="featured" aria-labelledby="featTitle">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="eyebrow">Paborito ng lahat</p>
+            <h2 id="featTitle">Everyone's favorites</h2>
+          </div>
+          <a class="link-arrow" href="#menu">See the full menu <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="feat-grid" id="featGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== MENU ===================== -->
+    <section class="menu" id="menu" aria-labelledby="menuTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--center">Ang aming menu</p>
+          <h2 id="menuTitle">The menu</h2>
+          <p>Order by <strong data-cfg="cutoff">8 PM</strong> for next-day delivery or pickup. Party trays need <strong>2 days'</strong> notice.</p>
+        </div>
+      </div>
+      <div class="cat-nav-wrap">
+        <div class="container">
+          <nav class="cat-nav" id="catNav" aria-label="Menu categories"></nav>
+        </div>
+      </div>
+      <div class="container" id="menuSections"></div>
+
+      <div class="container">
+        <aside class="tray-band" aria-labelledby="trayTitle">
+          <div class="tray-band__copy">
+            <p class="eyebrow eyebrow--light">Handaan? Kami na!</p>
+            <h2 id="trayTitle">Party trays for every celebration</h2>
+            <p>Birthdays, baptisms, Noche Buena or a Sunday get-together: most dishes come in half trays (serves 8–10) and full trays (serves 15–20). Please order at least 2 days ahead.</p>
+            <div class="tray-band__ctas">
+              <a class="btn btn--mango" href="#cat-ulam">Browse tray options</a>
+              <a class="btn btn--outline-light" data-href="sms" href="#">Text us about a big event</a>
+            </div>
+          </div>
+          <svg class="tray-art" viewBox="0 0 160 110" aria-hidden="true"><use href="#i-tray"/></svg>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== DELIVERY ===================== -->
+    <section class="delivery" id="delivery" aria-labelledby="delTitle">
+      <div class="container delivery-grid">
+        <div class="delivery-copy">
+          <p class="eyebrow">Delivery &amp; pickup</p>
+          <h2 id="delTitle">We deliver around Lake Elsinore</h2>
+          <p class="lead">Delivery covers Lake Elsinore and anywhere within about a <strong><span data-cfg="minutes">15</span>-minute drive</strong>. Outside the zone? Pickup in Lake Elsinore is always an option.</p>
+          <div class="fees">
+            <div class="fee"><span>Delivery fee</span><strong data-cfg="fee">$5</strong></div>
+            <div class="fee"><span>Free delivery</span><strong data-cfg="freeOver">$75+</strong></div>
+            <div class="fee"><span>Minimum</span><strong data-cfg="minimum">$25</strong></div>
+          </div>
+          <ul class="areas" id="areas" aria-label="Areas we deliver to"></ul>
+          <form class="checker" id="checker">
+            <label class="visually-hidden" for="checkInput">Your street address and ZIP code</label>
+            <svg class="ic checker__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
+            <input id="checkInput" type="text" autocomplete="street-address" placeholder="Your street address &amp; ZIP code">
+            <button class="btn btn--primary" type="submit">Check</button>
+          </form>
+          <div class="check-result" id="checkResult" role="status" aria-live="polite" hidden></div>
+          <p class="fineprint">Addresses are checked with OpenStreetMap. We only use yours to confirm delivery.</p>
+        </div>
+        <div class="map-card">
+          <div id="map" role="region" aria-label="Map of our delivery area around Lake Elsinore"></div>
+          <p class="map-legend"><span class="dot" aria-hidden="true"></span><span>About a <span data-cfg="minutes">15</span>-minute drive</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--center">Madali lang</p>
+          <h2 id="howTitle">Ordering is easy</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg></span>
+            <h3><span class="step__num">1</span> Pick your favorites</h3>
+            <p>Add plates, trays, lumpia and desserts to your order. No account or app needed.</p>
+          </li>
+          <li class="step">
+            <span class="step__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <h3><span class="step__num">2</span> Choose a day &amp; time</h3>
+            <p>Delivery or pickup. Order by <span data-cfg="cutoff">8 PM</span> for the next day; party trays need 2 days' notice.</p>
+          </li>
+          <li class="step">
+            <span class="step__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <h3><span class="step__num">3</span> We cook it fresh</h3>
+            <p>We text you to confirm, then cook your food the day you get it. Pay with <span data-cfg="paymentsLower">cash, Venmo or Zelle</span>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <svg class="about-art" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pot"/></svg>
+        <div>
+          <p class="eyebrow eyebrow--light">Mula sa aming kusina</p>
+          <h2 id="aboutTitle">Small batches, big flavor, made with love.</h2>
+          <p><span data-cfg="businessName">Kusina by the Lake</span> is a small home kitchen in Lake Elsinore cooking the Filipino dishes we grew up with: slow-simmered adobo, lumpia rolled by hand, pancit for every celebration. Everything is made fresh to order in small batches, so please order ahead. Kain na tayo!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="faq" id="faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--center">May tanong?</p>
+          <h2 id="faqTitle">Good to know</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>How far ahead do I need to order?</summary>
+            <p>Order by <span data-cfg="cutoff">8 PM</span> for next-day delivery or pickup. Party trays, 100-piece lumpia and 25-skewer BBQ orders need at least 2 days' notice. We cook everything on the day you get it.</p>
+          </details>
+          <details>
+            <summary>Where do you deliver?</summary>
+            <p>Lake Elsinore and anywhere within about a <span data-cfg="minutes">15</span>-minute drive, including Wildomar, Canyon Lake, Lakeland Village, Tuscany Hills, Alberhill and Temescal Valley. Use the <a href="#delivery">address checker</a> to be sure. Pickup in Lake Elsinore is always available.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>Pay when you get your food, with <span data-cfg="paymentsLower">cash, Venmo or Zelle</span>. We'll send payment details when we confirm your order.</p>
+          </details>
+          <details>
+            <summary>When is my order confirmed?</summary>
+            <p>After you send your order, we'll text you back to confirm the details and your delivery or pickup time, usually within a few hours.</p>
+          </details>
+          <details>
+            <summary>What about allergies?</summary>
+            <p>Our kitchen uses peanuts, shellfish (including shrimp paste), fish sauce, soy, wheat, eggs and dairy. Allergens are listed on each dish and you can add notes to your order, but we can't guarantee an allergen-free kitchen.</p>
+          </details>
+          <details>
+            <summary>Can you cater a big party?</summary>
+            <p>Yes! Half trays serve 8–10 and full trays serve 15–20. For bigger events or dishes that aren't on the menu, text us at <a data-href="sms" href="#"><span data-cfg="phone">(951) 555-0142</span></a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand--light" href="#top">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pot"/></svg>
+          <span class="brand-text"><span class="brand-name" data-cfg="businessName">Kusina by the Lake</span><span class="brand-sub" data-cfg="tagline">Filipino home cooking</span></span>
+        </a>
+        <p class="footer-blurb">Filipino home cooking, made fresh to order in Lake Elsinore, California.</p>
+        <p class="social" id="social" hidden></p>
+      </div>
+      <div>
+        <h2 class="footer-h">Orders &amp; questions</h2>
+        <p><a data-href="sms" href="#"><span data-cfg="phone">(951) 555-0142</span></a><br>Texting is best. We reply between batches!</p>
+        <p id="footerEmail" hidden></p>
+      </div>
+      <div>
+        <h2 class="footer-h">Cooking days</h2>
+        <p><span data-cfg="openDays">Tue–Sun</span><br><span id="footerSlots">11:30 AM – 1:00 PM<br>5:00 PM – 7:00 PM</span></p>
+        <p>Delivery around Lake Elsinore<br>Pickup in Lake Elsinore</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> <span data-cfg="businessName">Kusina by the Lake</span>. Prices subject to change.</span>
+      <span id="permit" hidden></span>
+    </div>
+  </footer>
+
+  <!-- ===================== FLOATING CART BAR (phones) ===================== -->
+  <div class="cartbar" id="cartBar" hidden>
+    <button type="button" id="cartBarBtn">
+      <span class="cartbar__count" id="cartBarCount">0</span>
+      <span>View your order</span>
+      <span id="cartBarTotal">$0.00</span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+    <span id="toastMsg"></span>
+    <button type="button" class="toast__btn" id="toastBtn">View order</button>
+  </div>
+
+  <!-- ===================== DISH DETAILS ===================== -->
+  <dialog class="sheet" id="itemDialog" aria-labelledby="itemTitle">
+    <form class="sheet__inner" id="itemForm">
+      <div class="sheet__art" id="itemArt"></div>
+      <button type="button" class="icon-btn sheet__close" data-close aria-label="Close">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="sheet__body">
+        <p class="sheet__local" id="itemLocal"></p>
+        <h2 class="sheet__title" id="itemTitle"></h2>
+        <div class="tags" id="itemTags"></div>
+        <p class="sheet__desc" id="itemDesc"></p>
+        <p class="sheet__allergens" id="itemAllergens" hidden></p>
+        <div id="itemOptions"></div>
+        <div class="qty-row">
+          <span id="qtyLabel">Quantity</span>
+          <div class="stepper" role="group" aria-labelledby="qtyLabel">
+            <button type="button" data-step="-1" aria-label="Decrease quantity"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <output id="itemQty" aria-live="polite">1</output>
+            <button type="button" data-step="1" aria-label="Increase quantity"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet__foot">
+        <button type="submit" class="btn btn--primary btn--lg btn--block" id="itemAddBtn">Add to order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===================== CART ===================== -->
+  <dialog class="drawer" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="drawer__inner">
+      <div class="drawer__head">
+        <h2 id="cartTitle" tabindex="-1">Your order</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="drawer__body" id="cartBody"></div>
+      <div class="drawer__foot" id="cartFoot"></div>
+    </div>
+  </dialog>
+
+  <!-- ===================== CHECKOUT ===================== -->
+  <dialog class="modal" id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <div class="modal__inner">
+      <div class="modal__head">
+        <button type="button" class="icon-btn" id="checkoutBack" aria-label="Back to your order">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2 id="checkoutTitle">Checkout</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+
+      <form class="modal__body" id="checkoutForm" novalidate>
+        <section class="fsec">
+          <h3><span class="n">1</span> Delivery or pickup?</h3>
+          <div class="seg">
+            <label class="seg__opt" id="optDelivery">
+              <input type="radio" name="type" value="delivery" checked>
+              <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-car"/></svg><strong>Delivery</strong><small id="feeNote">$5 fee · free over $75</small></span>
+            </label>
+            <label class="seg__opt" id="optPickup">
+              <input type="radio" name="type" value="pickup">
+              <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-store"/></svg><strong>Pickup</strong><small>Lake Elsinore · free</small></span>
+            </label>
+          </div>
+          <p class="hint" id="pickupNote" hidden></p>
+        </section>
+
+        <section class="fsec">
+          <h3><span class="n">2</span> When would you like it?</h3>
+          <p class="hint" id="noticeHint"></p>
+          <fieldset class="plain">
+            <legend class="sub">Day</legend>
+            <div class="date-chips" id="dateChips"></div>
+          </fieldset>
+          <fieldset class="plain">
+            <legend class="sub">Time</legend>
+            <div class="pill-row" id="slotChips"></div>
+          </fieldset>
+          <p class="err" id="whenErr" hidden></p>
+        </section>
+
+        <section class="fsec">
+          <h3><span class="n">3</span> Your details</h3>
+          <div class="field">
+            <label for="fName">Name</label>
+            <input id="fName" name="name" autocomplete="name" required>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="fPhone">Mobile number</label>
+              <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(951) 555-1234" required>
+            </div>
+            <div class="field">
+              <label for="fEmail">Email <span class="optional">(optional)</span></label>
+              <input id="fEmail" name="email" type="email" autocomplete="email">
+            </div>
+          </div>
+        </section>
+
+        <section class="fsec" id="addrSec">
+          <h3><span class="n">4</span> Delivery address</h3>
+          <div class="field">
+            <label for="fStreet">Street address</label>
+            <input id="fStreet" name="street" autocomplete="address-line1" required>
+          </div>
+          <div class="grid-addr">
+            <div class="field">
+              <label for="fUnit">Apt / unit <span class="optional">(optional)</span></label>
+              <input id="fUnit" name="unit" autocomplete="address-line2">
+            </div>
+            <div class="field">
+              <label for="fCity">City</label>
+              <input id="fCity" name="city" autocomplete="address-level2" value="Lake Elsinore" required>
+            </div>
+            <div class="field">
+              <label for="fZip">ZIP</label>
+              <input id="fZip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" required>
+            </div>
+          </div>
+          <div class="check-result" id="addrResult" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="fsec">
+          <h3><span class="n">5</span> How will you pay?</h3>
+          <p class="hint">You pay when you get your food. Nothing is charged online.</p>
+          <div class="pill-row" id="payChips"></div>
+        </section>
+
+        <section class="fsec">
+          <h3><span class="n">6</span> Anything else? <span class="optional">(optional)</span></h3>
+          <div class="field">
+            <label for="fNotes" class="visually-hidden">Notes for the kitchen</label>
+            <textarea id="fNotes" name="notes" rows="3" placeholder="Allergies, gate code, spice level, special requests…"></textarea>
+          </div>
+          <label class="checkline"><input type="checkbox" id="fRemember" checked> Remember my details on this device</label>
+        </section>
+
+        <section class="fsec fsec--summary">
+          <h3>Order summary</h3>
+          <div id="coSummary"></div>
+        </section>
+
+        <div class="co-foot">
+          <p class="err err--box" id="formErr" role="alert" hidden></p>
+          <button class="btn btn--primary btn--lg btn--block" type="submit" id="placeBtn">Send my order</button>
+          <p class="fineprint center">Nothing is charged now. We'll text you to confirm.</p>
+        </div>
+      </form>
+
+      <div class="modal__body" id="sendView" hidden></div>
+      <div class="modal__body" id="doneView" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- ===================== ICONS & ILLUSTRATIONS ===================== -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-leaf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4E8F45"/><stop offset=".5" stop-color="#3B7A3A"/><stop offset="1" stop-color="#2C5F30"/>
+      </linearGradient>
+      <linearGradient id="g-leaf2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6DB15A"/><stop offset=".5" stop-color="#559A49"/><stop offset="1" stop-color="#3F7E3B"/>
+      </linearGradient>
+      <pattern id="p-veins" width="9" height="12" patternUnits="userSpaceOnUse">
+        <rect width="1.3" height="12" fill="#1C4520" opacity=".22"/>
+      </pattern>
+      <linearGradient id="g-lumpia" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F5C768"/><stop offset=".5" stop-color="#DE9A3A"/><stop offset="1" stop-color="#B26B1C"/>
+      </linearGradient>
+      <linearGradient id="g-meat" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#C25A31"/><stop offset="1" stop-color="#7A2A13"/>
+      </linearGradient>
+      <radialGradient id="g-sauce" cx=".42" cy=".38" r=".75">
+        <stop offset="0" stop-color="#7E4622"/><stop offset="1" stop-color="#43200E"/>
+      </radialGradient>
+      <radialGradient id="g-caramel" cx=".4" cy=".3" r=".8">
+        <stop offset="0" stop-color="#E8A84A"/><stop offset="1" stop-color="#A65516"/>
+      </radialGradient>
+      <linearGradient id="g-custard" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FADB82"/><stop offset="1" stop-color="#E6A93A"/>
+      </linearGradient>
+      <radialGradient id="g-rice" cx=".42" cy=".32" r=".8">
+        <stop offset="0" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#FBF5EA"/><stop offset="1" stop-color="#E4D6BF"/>
+      </radialGradient>
+      <radialGradient id="g-plate" cx=".5" cy=".45" r=".6">
+        <stop offset=".78" stop-color="#FFFDF9"/><stop offset="1" stop-color="#ECE2D2"/>
+      </radialGradient>
+      <linearGradient id="g-tray" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#EEF1F4"/><stop offset="1" stop-color="#AAB4BF"/>
+      </linearGradient>
+      <linearGradient id="g-drink" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#DCA052"/><stop offset="1" stop-color="#9A5A22"/>
+      </linearGradient>
+      <clipPath id="c-noodles"><circle cx="60" cy="60" r="41"/></clipPath>
+      <clipPath id="c-tray"><rect x="15" y="21" width="130" height="68" rx="7"/></clipPath>
+      <filter id="f-shadow" x="-25%" y="-25%" width="150%" height="160%">
+        <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#1D2A0E" flood-opacity=".33"/>
+      </filter>
+      <filter id="f-soft" x="-10%" y="-10%" width="120%" height="130%">
+        <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3A2A08" flood-opacity=".22"/>
+      </filter>
+    </defs>
+
+    <!-- line icons -->
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5a2 2 0 0 1-2 2H9l-4.5 3.5V6a2 2 0 0 1 2-2H18a2 2 0 0 1 2 2z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5v-4l2-5.2A2 2 0 0 1 7.4 6h9.2a2 2 0 0 1 1.9 1.3l2 5.2v4z"/><path d="M3.5 12.5h17M5.5 16.5v2.5M18.5 16.5v2.5"/><circle cx="7.5" cy="14.5" r=".6"/><circle cx="16.5" cy="14.5" r=".6"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5V20h16v-9.5M3 10.5l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5C5 10.5 10.5 5 20 4.5c0 9-5.5 15-15 15z"/><path d="M5 19.5l8-8"/></symbol>
+    <symbol id="i-chili-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8.5C5 12 4.8 18 9 20c4.6 2.2 10-2.4 10.5-9.5"/><path d="M8.5 8.5c2-1.6 5.4-1.6 7 0M12.5 7c0-2 1-3.5 3-4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/></symbol>
+
+    <!-- logo: palayok (clay pot) -->
+    <symbol id="i-pot" viewBox="0 0 64 64">
+      <path d="M24 13.5c-3.2-3 3.2-5.2 0-9M32 12.5c-3.2-3 3.2-5.2 0-9M40 13.5c-3.2-3 3.2-5.2 0-9" fill="none" stroke="#E8A93A" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="32" cy="17.2" r="3.2" fill="#8E3420"/>
+      <path d="M13 29c2-8.6 10.4-12.6 19-12.6S49 20.4 51 29z" fill="#A23D25"/>
+      <rect x="8.5" y="28" width="47" height="6.4" rx="3.2" fill="#7A2B18"/>
+      <path d="M10.6 34.4h42.8c2.4 14.4-6.6 25.4-21.4 25.4S8.2 48.8 10.6 34.4z" fill="#C8532F"/>
+      <path d="M13 40.5c7 3.2 31 3.2 38 0" fill="none" stroke="#F2B33D" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M17.5 46.5l3.2 3.2 3.2-3.2 3.2 3.2 3.2-3.2 3.2 3.2 3.2-3.2 3.2 3.2 3.2-3.2 3.2 3.2" fill="none" stroke="#F2B33D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M15 37c-.5 6 2 12 7 15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".22"/>
+    </symbol>
+
+    <!-- food illustrations -->
+    <symbol id="i-roll" viewBox="0 0 100 20">
+      <rect width="100" height="20" rx="10" fill="url(#g-lumpia)"/>
+      <path d="M17 1.6c-2.2 5-2.2 11.8 0 16.8M34 1.6c-2.2 5-2.2 11.8 0 16.8M51 1.6c-2.2 5-2.2 11.8 0 16.8M68 1.6c-2.2 5-2.2 11.8 0 16.8" fill="none" stroke="#A35C16" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
+      <path d="M9 5.6h64" stroke="#FFE7B0" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+      <g fill="#F9D995" opacity=".7"><circle cx="25" cy="13" r="1.1"/><circle cx="43" cy="14" r=".9"/><circle cx="60" cy="12.5" r="1"/><circle cx="76" cy="14" r=".9"/></g>
+      <ellipse cx="91.5" cy="10" rx="6.5" ry="9.2" fill="#EDBB66"/>
+      <ellipse cx="92" cy="10" rx="4.5" ry="6.6" fill="#8A5433"/>
+      <circle cx="91" cy="7.8" r="1.2" fill="#E9803F"/><circle cx="93.4" cy="12" r="1" fill="#7FA94A"/>
+    </symbol>
+    <symbol id="i-lumpia" viewBox="0 0 120 120">
+      <circle cx="93" cy="92" r="18" fill="#FFFDF8"/>
+      <circle cx="93" cy="92" r="17" fill="none" stroke="#E5D7C3" stroke-width="2"/>
+      <circle cx="93" cy="92" r="12.5" fill="#E2552E"/>
+      <g fill="#FBD3A0"><circle cx="89" cy="89" r="1.4"/><circle cx="96" cy="94" r="1.2"/><circle cx="91" cy="97" r="1.1"/><circle cx="98" cy="88" r="1"/></g>
+      <ellipse cx="88" cy="86.5" rx="4.5" ry="2" fill="#fff" opacity=".35"/>
+      <g transform="rotate(-30 58 56)">
+        <use href="#i-roll" x="8" y="28" width="88" height="17.6"/>
+        <use href="#i-roll" x="14" y="47" width="88" height="17.6"/>
+        <use href="#i-roll" x="2" y="66" width="88" height="17.6"/>
+        <use href="#i-roll" x="22" y="37.5" width="88" height="17.6"/>
+        <use href="#i-roll" x="12" y="56.5" width="88" height="17.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-stick" viewBox="0 0 120 28">
+      <rect y="12.5" width="120" height="3" rx="1.5" fill="#D9BC8C"/>
+      <g fill="url(#g-meat)">
+        <path d="M14 4c6-3 14-3 18 0 3 6 3 14 0 20-5 3-13 3-18 0-3-6-3-14 0-20z"/>
+        <path d="M37 3c6-3 15-3 19 0 3 7 3 15 0 22-5 3-14 3-19 0-3-7-3-15 0-22z"/>
+        <path d="M61 4c6-3 14-3 18 0 3 6 3 14 0 20-5 3-13 3-18 0-3-6-3-14 0-20z"/>
+        <path d="M84 5c5-2.5 12-2.5 16 0 2.5 6 2.5 12 0 18-4 2.5-11 2.5-16 0-2.5-6-2.5-12 0-18z"/>
+      </g>
+      <g stroke="#3F1308" stroke-width="1.9" stroke-linecap="round" opacity=".55" fill="none">
+        <path d="M18 9l9 10M41 8l10 12M65 9l9 10M88 10l8 9"/>
+      </g>
+      <g fill="#FFD9B8" opacity=".38">
+        <ellipse cx="20" cy="7.5" rx="4" ry="1.6"/><ellipse cx="44" cy="6.5" rx="4.5" ry="1.7"/><ellipse cx="67" cy="7.5" rx="4" ry="1.6"/><ellipse cx="90" cy="8" rx="3.5" ry="1.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-skewer" viewBox="0 0 120 120">
+      <use href="#i-stick" width="120" height="28" transform="rotate(-36 60 60) translate(0 30)"/>
+      <use href="#i-stick" width="120" height="28" transform="rotate(-24 60 60) translate(6 60)"/>
+    </symbol>
+    <symbol id="i-bowl" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="#F9F4EC"/>
+      <circle cx="60" cy="60" r="53" fill="none" stroke="#2F5DA8" stroke-width="4.5"/>
+      <circle cx="60" cy="60" r="46.5" fill="#EBE0CF"/>
+      <circle cx="60" cy="61.5" r="43" fill="url(#g-sauce)"/>
+      <path d="M30 58c1-12 14-19 26-14 10 4 11 17 3 24-9 7-24 5-28-3-1-2-1-5-1-7z" fill="#A35A27"/>
+      <path d="M35 52c4-5 11-7 17-4" fill="none" stroke="#D2914F" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      <path d="M60 34c8-6 21-4 25 4 4 9-3 17-13 17-9 0-17-10-12-21z" fill="#B0682F"/>
+      <path d="M65 38c4-3 10-3 13 0" fill="none" stroke="#DEA060" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+      <path d="M62 76c5-9 19-11 25-4 5 6 1 15-8 17-10 2-20-5-17-13z" fill="#97501F"/>
+      <path d="M68 75c3-3 8-4 12-2" fill="none" stroke="#C9874A" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+      <path d="M33 81c6-8 17-9 23-4-6 8-17 9-23 4z" fill="#5C7A31"/>
+      <path d="M33 81c8-2 15-3 23-4" stroke="#86A35A" stroke-width="1" fill="none"/>
+      <path d="M82 50c3-8 12-12 18-9-3 8-12 12-18 9z" fill="#667F37"/>
+      <path d="M82 50c6-2 12-5 18-9" stroke="#8FA860" stroke-width="1" fill="none"/>
+      <path d="M50 93c2-4 8-4 9 0 0 3-3 5-6 4-2 0-3-2-3-4z" fill="#F3E5C6"/>
+      <ellipse cx="88" cy="70" rx="4.5" ry="3" fill="#F3E5C6" transform="rotate(30 88 70)"/>
+      <ellipse cx="44" cy="40" rx="4" ry="2.8" fill="#EFDDB8" transform="rotate(-20 44 40)"/>
+      <g fill="#1E120A"><circle cx="56" cy="64" r="1.7"/><circle cx="78" cy="61" r="1.5"/><circle cx="47" cy="72" r="1.5"/><circle cx="73" cy="93" r="1.6"/><circle cx="91" cy="82" r="1.4"/><circle cx="40" cy="62" r="1.3"/></g>
+      <path d="M28 46c5-10 14-17 24-21" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".16"/>
+    </symbol>
+    <symbol id="i-noodles" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="url(#g-plate)"/>
+      <circle cx="60" cy="60" r="48.5" fill="none" stroke="#E7DCCB" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="41" fill="#E9CA8A"/>
+      <g clip-path="url(#c-noodles)" fill="none" stroke-linecap="round">
+        <g stroke="#F6DFA9" stroke-width="2.6">
+          <path d="M14 40c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+          <path d="M14 52c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+          <path d="M14 64c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+          <path d="M14 76c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+          <path d="M14 88c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+          <path d="M14 30c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+        </g>
+        <g stroke="#CF9E55" stroke-width="1.8">
+          <path d="M10 46c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+          <path d="M10 58c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+          <path d="M10 70c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+          <path d="M10 82c8-10 16 10 24 0s16 10 24 0 16 10 24 0 16 10 24 0"/>
+        </g>
+      </g>
+      <g stroke-linecap="round" fill="none">
+        <path d="M37 49l10-4M70 71l9 4M53 80l9-3M75 45l8 3M43 66l7 5M64 38l7-2" stroke="#EE7D2C" stroke-width="3.2"/>
+        <path d="M57 56l6 8M33 71l7-2M80 59l6-5M48 36l5 5" stroke="#4F9334" stroke-width="3.4"/>
+        <path d="M45 90c4-2 9 0 9 4M76 85c4-2 9 0 9 4" stroke="#B5D488" stroke-width="5"/>
+        <path d="M59 47c6-6 15-2 14 6-1 5-6 7-10 5" stroke="#F0845E" stroke-width="5"/>
+        <path d="M38 76c5-5 13-2 12 5-1 4-5 6-8 4" stroke="#F0845E" stroke-width="4.5"/>
+        <path d="M60 47c5-4 11-2 12 3" stroke="#FFD0B8" stroke-width="1.4" opacity=".9"/>
+      </g>
+      <use href="#i-calamansi" x="86" y="80" width="22" height="22"/>
+      <use href="#i-calamansi" x="76" y="94" width="18" height="18"/>
+    </symbol>
+    <symbol id="i-calamansi" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="#5A9A35"/>
+      <circle cx="12" cy="12" r="8.6" fill="#F6C845"/>
+      <g stroke="#E3A126" stroke-width="1" stroke-linecap="round"><path d="M12 4.5v15M4.5 12h15M6.7 6.7l10.6 10.6M17.3 6.7L6.7 17.3"/></g>
+      <circle cx="12" cy="12" r="1.6" fill="#FBE29A"/>
+    </symbol>
+    <symbol id="i-chili" viewBox="0 0 40 40">
+      <path d="M8 30c8 2 18-4 23-14 1-3 4-4 5-2-3 12-14 21-27 20-3 0-3-3-1-4z" fill="#D7261E"/>
+      <path d="M12 31c7 0 14-5 19-12" fill="none" stroke="#FF7A6B" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+      <path d="M33 14c1-3 3-5 6-6" fill="none" stroke="#3F7A2C" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-flan" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="80" rx="54" ry="24" fill="url(#g-plate)"/>
+      <ellipse cx="60" cy="80" rx="46" ry="19" fill="none" stroke="#E7DCCB" stroke-width="1.5"/>
+      <ellipse cx="60" cy="80" rx="43" ry="15.5" fill="#B4601A"/>
+      <ellipse cx="44" cy="80" rx="10" ry="2.6" fill="#fff" opacity=".2"/>
+      <path d="M28 50 L22 78 A38 11 0 0 0 98 78 L92 50 Z" fill="url(#g-custard)"/>
+      <path d="M26 58 L23 76" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".35"/>
+      <ellipse cx="60" cy="50" rx="32" ry="9" fill="url(#g-caramel)"/>
+      <path d="M36 55c1 6 1 10-1 13-2 2-4 0-4-2 0-4 1-8 1-11zM58 59c1 5 1 9-1 11-2 1-3-1-3-2 0-3 1-6 1-9zM81 56c1 4 1 7-1 9-2 1-3-1-3-2 0-3 1-5 1-7z" fill="#B0601C"/>
+      <ellipse cx="48" cy="47" rx="10" ry="2.4" fill="#fff" opacity=".38"/>
+    </symbol>
+    <symbol id="i-egg" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="url(#g-plate)"/>
+      <circle cx="60" cy="60" r="48.5" fill="none" stroke="#E7DCCB" stroke-width="1.5"/>
+      <path d="M17 66c0-17 13-29 30-29 18 0 31 12 31 28 0 17-14 27-31 27S17 82 17 66z" fill="url(#g-rice)"/>
+      <g fill="#D9A23E"><circle cx="33" cy="58" r="1.9"/><circle cx="45" cy="50" r="1.6"/><circle cx="57" cy="60" r="2"/><circle cx="39" cy="72" r="1.7"/><circle cx="61" cy="76" r="1.6"/><circle cx="51" cy="84" r="1.8"/><circle cx="28" cy="70" r="1.5"/><circle cx="67" cy="66" r="1.5"/></g>
+      <g fill="#6FA046"><circle cx="49" cy="64" r="1.3"/><circle cx="36" cy="81" r="1.2"/><circle cx="63" cy="54" r="1.2"/></g>
+      <path d="M66 26c9-8 26-6 31 4 5 9 1 21-9 25-11 4-25 1-28-8-2-8 0-15 6-21z" fill="#FFFFFF"/>
+      <path d="M66 26c9-8 26-6 31 4 5 9 1 21-9 25" fill="none" stroke="#EBCB91" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+      <circle cx="79" cy="38" r="9.5" fill="#F4A21F"/>
+      <circle cx="76" cy="35" r="3" fill="#FFD27A" opacity=".85"/>
+      <path d="M68 70c8-4 20-3 26 2-3 6-6 10-12 12-6-2-11-7-14-14z" fill="#7B2E18"/>
+      <path d="M62 82c8-3 18-1 24 4-4 6-9 9-15 9-5-3-8-7-9-13z" fill="#8C3A1F"/>
+      <path d="M72 73c5-1 10 0 14 2M67 85c4-1 9 0 13 2" stroke="#B85C35" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/>
+      <circle cx="98" cy="64" r="7.5" fill="#E04A35"/><circle cx="98" cy="64" r="4.8" fill="#F27C60"/>
+      <g fill="#FCD9A0"><circle cx="96.5" cy="62.5" r=".9"/><circle cx="99.5" cy="65.5" r=".9"/></g>
+    </symbol>
+    <symbol id="i-rice" viewBox="0 0 120 120">
+      <path d="M24 60c4-22 20-34 36-34s32 12 36 34z" fill="url(#g-rice)"/>
+      <g fill="#FFFFFF" stroke="#E2D3BA" stroke-width=".7">
+        <ellipse cx="46" cy="44" rx="3.6" ry="1.6" transform="rotate(-30 46 44)"/><ellipse cx="60" cy="36" rx="3.6" ry="1.6" transform="rotate(20 60 36)"/>
+        <ellipse cx="74" cy="44" rx="3.6" ry="1.6" transform="rotate(-60 74 44)"/><ellipse cx="54" cy="52" rx="3.6" ry="1.6" transform="rotate(50 54 52)"/>
+        <ellipse cx="68" cy="54" rx="3.6" ry="1.6" transform="rotate(-10 68 54)"/><ellipse cx="36" cy="54" rx="3.6" ry="1.6" transform="rotate(35 36 54)"/>
+        <ellipse cx="84" cy="54" rx="3.6" ry="1.6" transform="rotate(-35 84 54)"/>
+      </g>
+      <path d="M16 58h88c0 22-18 38-44 38S16 80 16 58z" fill="#F8F4ED"/>
+      <path d="M16 58h88" stroke="#2F5DA8" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M26 70c12 7 56 7 68 0" stroke="#2F5DA8" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".75"/>
+      <path d="M30 77l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4" stroke="#2F5DA8" stroke-width="1.6" fill="none" stroke-linejoin="round" opacity=".55"/>
+      <path d="M45 95h30v4a4 4 0 0 1-4 4H49a4 4 0 0 1-4-4z" fill="#E6DCCB"/>
+      <path d="M22 64c2 10 8 18 16 22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <symbol id="i-drink" viewBox="0 0 120 120">
+      <rect x="62" y="4" width="7" height="62" rx="3.5" fill="#E9573F" transform="rotate(14 65 35)"/>
+      <path d="M64 11.5l5 1.3M63 20l5 1.3M61 28.5l5 1.3" stroke="#fff" stroke-width="2.6" transform="rotate(14 65 35)"/>
+      <path d="M33 22h54l-6.5 82a8 8 0 0 1-8 7.4H47.5a8 8 0 0 1-8-7.4z" fill="#FFFFFF" opacity=".6" stroke="#DCCBB3" stroke-width="2"/>
+      <path d="M36.4 42h47.2l-4.9 61.3a6 6 0 0 1-6 5.5H47.3a6 6 0 0 1-6-5.5z" fill="url(#g-drink)" opacity=".92"/>
+      <g fill="#5E3514" opacity=".55"><rect x="45" y="60" width="11" height="11" rx="2.5" transform="rotate(12 50 65)"/><rect x="62" y="71" width="12" height="12" rx="2.5" transform="rotate(-10 68 77)"/><rect x="49" y="82" width="10" height="10" rx="2.5"/></g>
+      <g fill="#F7EEDF" opacity=".95"><circle cx="47" cy="100" r="3.4"/><circle cx="55" cy="103" r="3.4"/><circle cx="63" cy="101" r="3.4"/><circle cx="71" cy="98" r="3.2"/><circle cx="59" cy="95" r="3.2"/><circle cx="51" cy="94" r="3"/></g>
+      <g fill="#fff" opacity=".75"><rect x="42" y="44" width="13" height="11" rx="2.5" transform="rotate(-12 48 49)"/><rect x="62" y="45" width="13" height="11" rx="2.5" transform="rotate(10 68 50)"/></g>
+      <path d="M40 30l4.5 66" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+    <symbol id="i-tray" viewBox="0 0 160 110">
+      <ellipse cx="80" cy="101" rx="70" ry="6" fill="#000" opacity=".18"/>
+      <rect x="4" y="10" width="152" height="90" rx="11" fill="url(#g-tray)"/>
+      <rect x="15" y="21" width="130" height="68" rx="7" fill="#C5CDD5"/>
+      <g clip-path="url(#c-tray)">
+        <use href="#i-roll" x="13" y="20" width="66" height="13.2"/><use href="#i-roll" x="81" y="20" width="66" height="13.2"/>
+        <use href="#i-roll" x="17" y="33.5" width="66" height="13.2"/><use href="#i-roll" x="77" y="33.5" width="66" height="13.2"/>
+        <use href="#i-roll" x="13" y="47" width="66" height="13.2"/><use href="#i-roll" x="81" y="47" width="66" height="13.2"/>
+        <use href="#i-roll" x="17" y="60.5" width="66" height="13.2"/><use href="#i-roll" x="77" y="60.5" width="66" height="13.2"/>
+        <use href="#i-roll" x="13" y="74" width="66" height="13.2"/><use href="#i-roll" x="81" y="74" width="66" height="13.2"/>
+      </g>
+      <rect x="4" y="10" width="152" height="90" rx="11" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+      <path d="M12 15h136" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+  </svg>
+</body>
+</html>
