@@ -10,7 +10,11 @@
 
   const C = window.SITE_CONFIG;
   const MENU = window.MENU;
-  if (!C || !MENU) { console.error("config.js or menu.js didn't load."); return; }
+  if (!C || !MENU) {
+    console.error("config.js or menu.js didn't load.");
+    (window.__kErrors = window.__kErrors || []).push("the settings or menu file didn't load");
+    return;
+  }
 
   const O = C.ordering || {};
   const D = C.delivery || {};
@@ -311,9 +315,14 @@
   function initMap() {
     const el = $("#map");
     if (!el || !D.origin) return;
-    const start = () => loadLeaflet().then(buildMap).catch((err) => {
+    const start = () => Promise.race([
+      loadLeaflet(),
+      sleep(15000).then(() => { throw new Error("the map library took too long to load"); }),
+    ]).then(buildMap).catch((err) => {
       console.warn("Map could not be shown:", err);
       el.parentElement.classList.add("map-failed");
+      const fb = $("#mapFallback");
+      if (fb) fb.hidden = false;
     });
     if (!("IntersectionObserver" in window)) { start(); return; }
     const io = new IntersectionObserver((ents) => {
@@ -1144,14 +1153,23 @@
     renderCartUI();
   });
 
-  /* ---------- start ---------- */
-  renderMenu();
-  fillConfig();
-  prefill();
-  syncType();
-  renderCartUI();
-  initScrollSpy();
-  initMap();
-  onScroll();
-  if (/^#cat-/.test(location.hash)) { const t = $(location.hash); if (t) t.scrollIntoView(); }
+  /* ---------- start: each part on its own, so one problem can't break the rest ---------- */
+  const failed = [];
+  const step = (name, fn) => {
+    try { fn(); } catch (err) {
+      console.error(`[kusina] ${name} failed:`, err);
+      failed.push(`${name} failed (${err && err.message})`);
+    }
+  };
+  step("menu", renderMenu);
+  step("settings", fillConfig);
+  step("saved details", prefill);
+  step("checkout", syncType);
+  step("cart", renderCartUI);
+  step("menu tabs", initScrollSpy);
+  step("map", initMap);
+  step("header", onScroll);
+  step("link", () => { if (/^#cat-/.test(location.hash)) { const t = $(location.hash); if (t) t.scrollIntoView(); } });
+  if (failed.length) (window.__kErrors = window.__kErrors || []).push(...failed);
+  else window.__kReady = true;
 })();
